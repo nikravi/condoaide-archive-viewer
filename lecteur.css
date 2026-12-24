@@ -1,0 +1,480 @@
+/*
+ * CondoAide archive viewer.
+ * Copyright 2026 Solutions Nicvi inc.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Hides the plain list while the viewer starts; removed if it cannot. */
+.lecteur-pret body > :not(.lecteur) {
+  display: none;
+}
+
+.lecteur-pret {
+  color-scheme: light;
+  accent-color: #1e3a5f;
+  background: #f5f7fa;
+}
+
+.lecteur-pret body {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #2d3748;
+  font:
+    0.9375rem/1.5 system-ui,
+    sans-serif;
+}
+
+.lecteur * {
+  box-sizing: border-box;
+}
+
+.lecteur ::selection {
+  background: #d4e6f1;
+}
+
+.lecteur p,
+.lecteur ul,
+.lecteur dl,
+.lecteur dd {
+  margin: 0;
+  padding: 0;
+}
+
+.lecteur li {
+  padding: 0;
+  list-style: none;
+}
+
+.lecteur h1 {
+  margin: 0 0 1rem;
+  color: #1e3a5f;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lecteur h1:focus {
+  outline: none;
+}
+
+.lecteur h2 {
+  margin: 0 0 0.5rem;
+  border: 0;
+  color: #1e3a5f;
+  font-size: 1.0625rem;
+}
+
+.lecteur section {
+  margin: 0 0 2rem;
+}
+
+.lecteur a {
+  color: #1e3a5f;
+  text-underline-offset: 0.2em;
+}
+
+.lecteur :is(a, button, input, summary, .defile):focus-visible {
+  outline: 2px solid #122236;
+  outline-offset: 2px;
+}
+
+.lecteur .discret {
+  color: #4a5568;
+  font-size: 0.875rem;
+}
+
+.lecteur .cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Header */
+
+.lecteur header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: end;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.lecteur .nom {
+  color: #1e3a5f;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lecteur form {
+  flex: 0 1 26rem;
+}
+
+.lecteur form label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lecteur input {
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid #86909e;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.lecteur input::placeholder {
+  color: #4a5568;
+  opacity: 1;
+}
+
+/* Layout */
+
+.lecteur .corps {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+}
+
+.lecteur .corps > details {
+  padding: 1rem 0.75rem 2rem;
+  border-right: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.lecteur summary {
+  display: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lecteur main {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.lecteur nav h2 {
+  margin: 1.25rem 0.75rem 0.25rem;
+  font-size: 0.875rem;
+}
+
+.lecteur nav a {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.375rem;
+  color: #2d3748;
+  text-decoration: none;
+}
+
+.lecteur nav a:hover {
+  background: #f5f7fa;
+}
+
+.lecteur nav a[aria-current] {
+  background: #e4e7ec;
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+/* Content */
+
+.lecteur p + section {
+  margin-top: 1.5rem;
+}
+
+.lecteur .intro {
+  max-width: 70ch;
+  margin-bottom: 1.5rem;
+}
+
+.lecteur .barre {
+  max-width: 22rem;
+  margin-bottom: 0.75rem;
+}
+
+.lecteur .etendue {
+  margin-bottom: 0.75rem;
+  color: #4a5568;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lecteur .etendue:empty {
+  display: none;
+}
+
+.lecteur .avis {
+  max-width: 70ch;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.lecteur .avis p + p {
+  margin-top: 0.25rem;
+}
+
+.lecteur .erreur p:first-child {
+  color: oklch(0.45 0.19 27);
+  font-weight: 600;
+}
+
+.lecteur .comptes {
+  max-width: 40rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.lecteur .comptes li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lecteur .comptes .discret {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.lecteur .comptes + .discret {
+  margin-top: 0.5rem;
+}
+
+.lecteur .liens li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  max-width: 80ch;
+  padding: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.lecteur dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+}
+
+.lecteur dt {
+  color: #4a5568;
+  overflow-wrap: anywhere;
+}
+
+.lecteur dd {
+  max-width: 80ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Lists */
+
+.lecteur .defile {
+  margin-bottom: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.lecteur table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lecteur :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lecteur tbody tr:last-child td,
+.lecteur tbody tr:nth-last-child(2):has(+ [hidden]) td {
+  border-bottom: 0;
+}
+
+.lecteur td {
+  max-width: 28rem;
+  overflow-wrap: break-word;
+}
+
+.lecteur th {
+  background: #f5f7fa;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.lecteur th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lecteur th button:hover {
+  text-decoration: underline;
+}
+
+.lecteur th[aria-sort] button::after,
+.lecteur .deplier::before {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  content: '';
+}
+
+.lecteur th[aria-sort] button::after {
+  margin: 0 0.15rem 0.15rem 0.4rem;
+  transform: rotate(45deg);
+}
+
+.lecteur th[aria-sort='ascending'] button::after {
+  margin-bottom: -0.05rem;
+  transform: rotate(-135deg);
+}
+
+.lecteur .montant {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A date never breaks at its hyphens. */
+.lecteur .date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lecteur .action {
+  width: 2.25rem;
+  padding-right: 0;
+}
+
+.lecteur .deplier {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: #1e3a5f;
+  cursor: pointer;
+}
+
+.lecteur .deplier:hover {
+  background: #e4e7ec;
+}
+
+.lecteur .deplier::before {
+  transform: rotate(-45deg);
+}
+
+.lecteur .deplier[aria-expanded='true']::before {
+  transform: rotate(45deg);
+}
+
+.lecteur .detail td {
+  max-width: none;
+  padding: 1rem 0.75rem 1rem 3rem;
+  background: #f5f7fa;
+}
+
+.lecteur .fichiers {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.lecteur .pages {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.lecteur .pages button {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid #86909e;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: #1e3a5f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lecteur .pages button:hover:enabled {
+  background: #e4e7ec;
+}
+
+.lecteur .pages button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .lecteur header {
+    padding: 1rem;
+  }
+
+  .lecteur form {
+    flex-basis: 100%;
+  }
+
+  .lecteur .corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lecteur .corps > details {
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .lecteur summary {
+    display: list-item;
+  }
+
+  .lecteur main {
+    padding: 1rem;
+  }
+
+  .lecteur .detail td {
+    padding-left: 0.75rem;
+  }
+
+  .lecteur dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .lecteur dd {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media print {
+  .lecteur :is(form, .corps > details, .barre, .pages, .action) {
+    display: none;
+  }
+
+  .lecteur .corps {
+    display: block;
+  }
+}
