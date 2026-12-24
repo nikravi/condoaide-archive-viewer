@@ -1647,6 +1647,7 @@
     money = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: 'CAD',
+      currencyDisplay: 'narrowSymbol',
     });
     moments = new Intl.DateTimeFormat(locale, {
       dateStyle: 'short',
